@@ -10,6 +10,8 @@ Due to lack of permission for not being part of iiit organisation the repository
 
 This project involves the smart lamp post present outside the living lab entrance.
 
+[Epaper documentation](https://github.com/itspacchu/iiit-misc/wiki/E-paper-lamp)
+
 ### Table of contents
 
 - Basic schematics
