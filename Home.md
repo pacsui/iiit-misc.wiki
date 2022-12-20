@@ -12,14 +12,15 @@ This project involves the smart lamp post present outside the living lab entranc
 
 [Epaper documentation](https://github.com/itspacchu/iiit-misc/wiki/E-paper-lamp)
 
-### Table of contents
+### Table of contents:
 
-- Basic schematics
-- Project Requirements
-- Interfacing display with epd sdk
-- Flask server backend
-- Speaker TTS Handling
-- Camera data stream handling
+- [Raspbian Setup](https://github.com/itspacchu/iiit-misc/wiki/_new#raspbian-setup)
+- [SPI Setup](https://github.com/itspacchu/iiit-misc/wiki/_new#spi-setup)
+- [epd drivers setup](https://github.com/itspacchu/iiit-misc/wiki/_new#epd-drivers-setup)
+- [Cloning the project](https://github.com/itspacchu/iiit-misc/wiki/_new#cloning-the-project)
+- [Running the project](https://github.com/itspacchu/iiit-misc/wiki/_new#running-the-project)
+
+
 
 ## Home Assistant Configuration
 > this has been moved to the private repo [ha_config](https://github.com/smartcityresearch/SCRC_HomeAssistance/tree/config/ha_config)
