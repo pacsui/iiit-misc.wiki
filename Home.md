@@ -23,7 +23,7 @@ This project involves the smart lamp post present outside the living lab entranc
 
 
 ## Home Assistant Configuration
-> this has been moved to the private repo [ha_config](https://github.com/smartcityresearch/SCRC_HomeAssistance/tree/config/ha_config)
+> this has been moved to the iiit smart city organisation [ha_config](https://github.com/smartcityresearch/SCRC_HomeAssistance/tree/config/ha_config) Follow the documentation over.
 
 This contains basic HomeAssistant docker configuration files for internal Home assistant instance.
 
