@@ -25,16 +25,22 @@ This project involves the smart lamp post present outside the living lab entranc
 ## Home Assistant Configuration
 > this has been moved to the iiit smart city organisation [ha_config](https://github.com/smartcityresearch/SCRC_HomeAssistance/tree/config/ha_config) Follow the documentation over.
 
-This contains basic HomeAssistant docker configuration files for internal Home assistant instance.
+This contains basic HomeAssistant docker configuration files for internal Home assistant instance, now maintained by [@vaibhavnaware01](https://github.com/vaibhavnaware01)
 
 ## [persistant-scripts](https://github.com/itspacchu/iiit-misc/tree/main/persistant-scripts)
 
-This consists of some systemd process scripts to keep misc things running 
+> Persistant scripts are hosted on ```athena@ha.local``` as unit files ```/etc/systemd/system/```
+
+This consists of some running process scripts to keep misc things running 
 
 -  [fanhandler.py](https://github.com/itspacchu/iiit-misc/blob/main/persistant-scripts/fanhandler.py) is no longer being used as a better implementation has been built natively by sudha
 - [onem2m_WLED.py](https://github.com/itspacchu/iiit-misc/blob/main/persistant-scripts/onem2m_WLED.py) is used to control WLED setup for the main-lab TV, This deals with setting color palette based on data coming from onem2m server.
 
+
+
 ## [esp_config](https://github.com/itspacchu/iiit-misc/tree/main/esp_config)
+
+> esphome config is preset by ESPhome when Home Assistant is paired with ESPhome
 
 ESP Config is configuration files for ESPhome, 
 - [aux-lab-fan-back.yaml](https://github.com/itspacchu/iiit-misc/blob/main/esp_config/aux-lab-fan-back.yaml) : lab-2 second fan controller
@@ -47,15 +53,23 @@ ESP Config is configuration files for ESPhome,
 
 Basic flask servers for Godot Projects in SmartCityResearchLab. Both the servers have discord webhooks which send data to logging server channel, So consider replacing the ```DISCORD_WEBHOOK_URL / WEBHOOK_URL``` with the url from your server for re-hosting.
 
+**Server link:** https://discord.gg/juWFUNubzr
+
 ![image](https://user-images.githubusercontent.com/37984032/211151389-1fc79673-c243-4484-9b8f-aabba654fd51.png)
 
 
 For IP tracking use the following nginx headers for IP proxy through.
-```
+> nginx.conf
+```nginx
+...
+location / {
 proxy_set_header   Host                 $host;
 proxy_set_header   X-Real-IP            $remote_addr;
 proxy_set_header   X-Forwarded-For      $proxy_add_x_forwarded_for;
 proxy_set_header   X-Forwarded-Proto    $scheme;
+proxy_pass http://0.0.0.0:8123;
+}
+...
 ```
 
 ### ```Servers/proxy_onem2m/```
@@ -65,6 +79,17 @@ all it does is to replace ```onem2m.iiit.prashantnook.in``` with ```onem2m.iiit.
 
 > ![image](https://user-images.githubusercontent.com/37984032/211151664-268d6cb8-9694-4a68-9208-d18ce83e5b78.png)
 
+Since Grace Dashboard is a Web Game which does HTTP requests from proxy_onem2m server, CORS have to be allowed for this to work.
+For the test server these headers are enabled ```https://onem2m.iiit.prashantnook.in```
+
+>nginx.conf
+```nginx
+...
+add_header 'Cross-Origin-Embedder-Policy' 'require-corp';
+add_header 'Cross-Origin-Opener-Policy' 'same-origin';
+add_header 'Access-Control-Allow-Origin' '*';
+...
+```
 
 
 ### ```/Servers/apiserver```
